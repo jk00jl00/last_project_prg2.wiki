@@ -2,4 +2,4 @@
 
 ### V.18
 * Finished the class diagram
-* Updated the wiki with new pages for each class 
+* Updated the wiki by adding the new classes to the system description
