@@ -78,29 +78,119 @@ Called when the user has pressed the enter key whilst in the chat window of the 
 
 **onLogIn();**
 
-Called when the user has pressed the login button. Calls the atemptLogin method of the Client class.
+Called when the user has pressed the login button. Calls the atemptLogin method of the Client class. Handles the action by calling the correct Client method
 
 **onNewUser();**
 
-Called when the user presses the new user button. Calls the setRegister method of the Client class.
+Called when the user presses the new user button. Calls the setRegister method of the Client class. Handles the action by calling the correct Client method
 
 **onBack();**
 
-Called when the user presses the cancel button on the register page. 
+Called when the user presses the cancel button on the register page. Handles the action by calling the correct Client method
 
 
 ***
 
 
 ## ClientGUI
+The class containing the GUI along with the methods for changing the look of the GUI. Responsible for creating and changing the GUI.
+
+### Methods
+**enterLoginPage();**
+
+Called by the Client class when the user has clicked the back or logout button. Changes the GUI to that of the login page with the login form and ip form.
+
+**enterRegisterPage();**
+
+Called when the user has pressed the new user button on the login page. Changes the GUI to that of the register page with the registration form.
+
+**enterChatPage()**;
+
+Called when the user has logged in to chat system. Changes the GUI to the chat page with the friend and chat lists and the chat area with the input area.
+
+**updateChat(Message msg);**
+
+Called when the Client class has recieved a Message from the server that is to be displayed to the user. Adds the message to the chat area.
+
+**setChat(Chat c)**;
+
+Called when the user has switched active chats. Replaces the current chat content to the new chat.
+
+**clearText();**
+Called after the user has sent a message in order to clear the input area.
+
+
+***
 
 
 ## Message
+The class for the object that the server and Client comunicate whith. It contains information of what time it was sent along with the text message and who sent it. The class also defines the TYPE enum whith the states TXT, ALRT, REQ. TXT is a text message, ALRT is an alert and, REQ is a request. The class only has getters and the constructor and is immutable.
+
+
+***
+
 
 ## Chat
+The Chat class helps keep track of which users are listening on a chat and what new messages have been posted. It knows its id which is user to keep track of it in the database aswell as helping with the management in the server.
+
+### Methods
+**addMsg(Message msg);**
+
+Adds a message to the messages sent after getting the chat from the database. The last 100 messages are kept when saving them to the database. 
+
+**addUser(ClientListener usr);**
+
+Adds a clientListener thread to the list of clients active in the chat. This helps when the server later decides what clients that need to recieve an update.
 
 ## Server
+The class describing the server object. The server is listens passively for client requests and handles them. The responses and recieved requests should be of the Message class, else error are thrown. It is responsible for all comunication with the database. Keeps track of connected clients and active chats.
+
+###Methods
+**handleUnexpectedDisconnect(ClientListener);**
+
+Tries to disconnect a user that is not responding.
+
+**run();**
+
+The method containing the loop that checks for new connections. When new connections are made a new ClientListener is made for the socket and they are added to the client list.
+
+**close();**
+Closes all active connection and saves active chats before closing the server. 
+
+**broadcastToChat(Message msg, int chat);**
+
+Sends the message to all active users in the specified chat. 
+
+**sendPrivateMessage(Message msg, String usr, int chat);**
+
+Sends a private message to the speciefied user if they are active in the same chat as the sender.
+
+
+***
+
 
 ## ClientListener
+The class that listens for client Messages. The class also keeps track of which action should be taken whith the recieved information. The class also sends messages to the connected client when instructed to by the server. It keeps track of its username and id.
+
+### Methods
+**sendToClient(Message msg);**
+
+Sends the message to the client conencted to this ClientListener.
+
+**listen();**
+
+The loop that listens to the connected client. Takes care of the incoming messages and takes action based on the content.
+
+**close()**
+
+Disconnects the user and stops the thread running the listener.
+
+
+***
+
 
 ## DBHandler
+Handles the connection to the database where the login information is stored together with the chats. 
+
+### Methods
+stc
