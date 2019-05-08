@@ -92,8 +92,28 @@ Called when the user presses the cancel button on the register page. Handles the
 ***
 
 
-## ClientGUI
-The class containing the GUI along with the methods for changing the look of the GUI. Responsible for creating and changing the GUI.
+## UI
+The base class of both the grafical and console based interfaces. This is an abstract class that difines the methods used in both of the interfaces. As the methods are abstract and defined in the extending user interface classes they are listed here without their intended function.
+
+### Methods
+**enterLoginPage();**
+
+**enterRegisterPage();**
+
+**enterChatPage()**;
+
+**updateChat(Message msg);**
+
+**setChat(Chat c)**;
+
+**clearText();**
+
+
+***
+
+
+## ClientUI
+The class containing the GUI. Responsible for creating and changing the GUI. This UI uses the java swing classes.
 
 ### Methods
 **enterLoginPage();**
@@ -118,6 +138,37 @@ Called when the user has switched active chats. Replaces the current chat conten
 
 **clearText();**
 Called after the user has sent a message in order to clear the input area.
+
+
+***
+
+
+## ConsoleUI
+The class containing the . Responsible for creating and changing the UI. This version is console based and reads the inputs through a scanner in the run method. The same actionlistener is used. As the swing GUI runs on a different thread from the main thread this class also needs its own thread which is created and started in the start method.
+
+### Methods
+**enterLoginPage();**
+
+Called by the Client class when the user has logged out or canceled making a new user. Prints out the necessary information and awaits user input. When all the information needed is filled in the actionlistener is alerted.
+
+**enterRegisterPage();**
+
+Called when the user has asked to make a new user. Prints out the necessary information and awaits user input. When all the information needed is filled in the actionlistener is alerted.
+
+**enterChatPage()**;
+
+Called when the user has logged in to chat system. Prints out friends and availible chats and the commands that can be issued, such ass adding chats or friends and logging out. The current chat is written with a star next to it. When the user enters the command to enter a selected chat the chat text will be displayed instead untill the user exits the chat.
+
+**updateChat(Message msg);**
+
+Called when the Client class has recieved a Message from the server that is to be displayed to the user. Adds the message to the chat area.
+
+**setChat(Chat c)**;
+
+Called when the user has switched active chats. Replaces the current chat content to the new chat.
+
+**clearText();**
+Does nothing in the console interface but is left in order to reduce checks for wether the user is using the console or grafical interface.
 
 
 ***
@@ -169,6 +220,13 @@ Sends a private message to the speciefied user if they are active in the same ch
 ***
 
 
+## ServerConsole
+The class used by the server in order to recieve inputs by the server operator. It runs on its own thread and alerts the server class when something has been input.
+
+
+***
+
+
 ## ClientListener
 The class that listens for client Messages. The class also keeps track of which action should be taken whith the recieved information. The class also sends messages to the connected client when instructed to by the server. It keeps track of its username and id.
 
@@ -193,4 +251,30 @@ Disconnects the user and stops the thread running the listener.
 Handles the connection to the database where the login information is stored together with the chats. 
 
 ### Methods
-stc
+**requestPassword(String usr);**
+
+Requests the password of the specified user from the database.
+
+**requestChatId(String name);**
+
+Requests the id of a named chat.
+
+**addUser(String[] params);**
+
+Checks if a user with the username and email in the paramaters exists. If not a new one is made.
+
+**addChat(Chat chat);**
+
+Adds a chat to the database.
+
+**editUser(String[] params);**
+
+Checks the diferenses between the user in the database and the specified information. It then replaces old information.
+
+**editChat(Chat chat);**
+
+Checks the diferenses between the chat in the database and the specified information. It then adds new messages and users if missing. When the there are more than 100 messages in the saved chat old ones are removed in order to fit new ones.
+
+**requestChat(int id);**
+
+Requests a chat using the id instead of the name.
